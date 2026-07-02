@@ -1,0 +1,671 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root{
+    --river:#0E4F49;
+    --river-dark:#082E2A;
+    --moss:#5B7F42;
+    --moss-soft:#7FA05E;
+    --paper:#EFEBE0;
+    --paper-dark:#E2DCC8;
+    --ink:#1C211D;
+    --ink-soft:#5C6459;
+    --amber:#C98A2E;
+    --line:#D3CBB4;
+    --white:#FFFFFF;
+  }
+
+  * { box-sizing:border-box; }
+
+  .zw-root{
+    font-family:'Noto Sans KR', sans-serif;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,0.06), transparent 45%),
+      linear-gradient(160deg, var(--river-dark), var(--river) 60%, #0a3833);
+    padding:40px 16px 56px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    color:var(--paper);
+    min-height:100%;
+  }
+
+  .zw-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:rgba(239,235,224,0.55);
+    text-align:center;
+  }
+  .zw-title{
+    font-weight:900;
+    font-size:19px;
+    letter-spacing:-.01em;
+    text-align:center;
+    color:var(--paper);
+    margin-top:-6px;
+  }
+
+  /* step selector */
+  .zw-steps{
+    display:flex;
+    gap:6px;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(239,235,224,0.16);
+    border-radius:999px;
+    padding:4px;
+  }
+  .zw-step-btn{
+    appearance:none;
+    border:none;
+    background:transparent;
+    color:rgba(239,235,224,0.6);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    padding:7px 12px;
+    border-radius:999px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:all .25s ease;
+  }
+  .zw-step-btn .zw-num{
+    width:16px; height:16px;
+    border-radius:50%;
+    border:1px solid currentColor;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+  }
+  .zw-step-btn.active{
+    background:var(--paper);
+    color:var(--river-dark);
+    font-weight:600;
+  }
+  .zw-step-btn.active .zw-num{ border-color:var(--river-dark); }
+
+  /* phone frame */
+  .zw-phone{
+    width:340px;
+    height:706px;
+    border-radius:44px;
+    background:#0B0F0D;
+    padding:12px;
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(255,255,255,0.04) inset;
+    position:relative;
+  }
+  .zw-screen{
+    width:100%;
+    height:100%;
+    border-radius:34px;
+    overflow:hidden;
+    position:relative;
+    background:var(--paper);
+  }
+  .zw-notch{
+    position:absolute;
+    top:12px; left:50%;
+    transform:translateX(-50%);
+    width:96px; height:22px;
+    background:#0B0F0D;
+    border-radius:14px;
+    z-index:50;
+  }
+  .zw-statusbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 24px 0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink);
+    position:relative;
+    z-index:10;
+  }
+
+  .zw-panel{
+    display:none;
+    height:100%;
+    flex-direction:column;
+    animation:zwFade .35s ease;
+  }
+  .zw-panel.active{ display:flex; }
+  @keyframes zwFade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Screen 1: Home ---------- */
+  .zw-home-hero{
+    margin:18px 20px 0;
+    border-radius:20px;
+    background:linear-gradient(150deg, var(--river) 0%, #123f39 70%);
+    padding:20px 18px 22px;
+    position:relative;
+    overflow:hidden;
+    color:var(--paper);
+  }
+  .zw-home-hero svg{ position:absolute; right:-18px; bottom:-16px; opacity:.5; }
+  .zw-home-hero .zw-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--moss-soft);
+  }
+  .zw-home-hero h1{
+    font-size:20px;
+    line-height:1.35;
+    font-weight:900;
+    margin:8px 0 14px;
+    max-width:190px;
+  }
+  .zw-cta{
+    appearance:none;
+    border:none;
+    border-radius:13px;
+    background:var(--paper);
+    color:var(--river-dark);
+    font-weight:700;
+    font-size:13.5px;
+    padding:12px 16px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+  }
+
+  .zw-stats-row{
+    display:flex;
+    gap:10px;
+    margin:14px 20px 0;
+  }
+  .zw-stat-card{
+    flex:1;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 12px 10px;
+  }
+  .zw-stat-label{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  .zw-stat-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:17px;
+    font-weight:700;
+    color:var(--river-dark);
+    margin-top:4px;
+  }
+  .zw-stat-value.amber{ color:var(--amber); }
+
+  .zw-section-label{
+    margin:18px 20px 8px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .zw-history{
+    margin:0 20px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .zw-history-item{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .zw-history-item .zw-h-left{ display:flex; flex-direction:column; }
+  .zw-history-item .zw-h-title{ font-size:12.5px; font-weight:500; color:var(--ink); }
+  .zw-history-item .zw-h-sub{ font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+  .zw-history-item .zw-h-amt{ font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:700; color:var(--moss); }
+
+  /* ---------- Screen 2: Capture ---------- */
+  .zw-cam-wrap{
+    margin:16px 20px 0;
+    background:#12181B;
+    border-radius:20px;
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .zw-cam-guide{
+    width:200px; height:240px;
+    position:relative;
+  }
+  .zw-cam-guide::before, .zw-cam-guide::after,
+  .zw-cam-corner-2::before, .zw-cam-corner-2::after{
+    content:'';
+    position:absolute;
+    width:26px; height:26px;
+    border:2.5px solid var(--moss-soft);
+  }
+  .zw-cam-guide::before{ top:0; left:0; border-right:none; border-bottom:none; border-radius:6px 0 0 0; }
+  .zw-cam-guide::after{ top:0; right:0; border-left:none; border-bottom:none; border-radius:0 6px 0 0; }
+  .zw-cam-corner-2{ position:absolute; inset:0; }
+  .zw-cam-corner-2::before{ bottom:0; left:0; border-right:none; border-top:none; border-radius:0 0 0 6px; }
+  .zw-cam-corner-2::after{ bottom:0; right:0; border-left:none; border-top:none; border-radius:0 0 6px 0; }
+  .zw-bag-icon{ opacity:.85; }
+
+  .zw-cam-caption{
+    position:absolute;
+    bottom:14px; left:0; right:0;
+    text-align:center;
+    color:rgba(239,235,224,0.85);
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+    padding:0 24px;
+  }
+  .zw-checklist{
+    margin:14px 20px 0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .zw-check-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    color:var(--ink);
+  }
+  .zw-check-dot{
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--moss);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    flex-shrink:0;
+  }
+  .zw-shutter-row{
+    margin:16px 0 22px;
+    display:flex;
+    justify-content:center;
+  }
+  .zw-shutter{
+    width:62px; height:62px;
+    border-radius:50%;
+    background:var(--white);
+    border:4px solid var(--river);
+    cursor:pointer;
+  }
+
+  /* ---------- Screen 3: Scanning ---------- */
+  .zw-scan-wrap{
+    margin:16px 20px 0;
+    border-radius:20px;
+    height:300px;
+    background:#12181B;
+    position:relative;
+    overflow:hidden;
+  }
+  .zw-scan-photo{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .zw-scanline{
+    position:absolute;
+    left:0; right:0;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--moss-soft), transparent);
+    box-shadow:0 0 14px 2px rgba(127,160,94,0.7);
+    animation:zwScan 2.4s ease-in-out infinite;
+  }
+  @keyframes zwScan{
+    0%{ top:6%; }
+    50%{ top:92%; }
+    100%{ top:6%; }
+  }
+  .zw-detect-box{
+    position:absolute;
+    border:1.5px solid var(--amber);
+    border-radius:4px;
+    opacity:0;
+    animation:zwPop .5s ease forwards;
+  }
+  .zw-detect-box span{
+    position:absolute;
+    top:-18px; left:-1.5px;
+    background:var(--amber);
+    color:#1C211D;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:8.5px;
+    padding:2px 5px;
+    border-radius:3px;
+    white-space:nowrap;
+    font-weight:600;
+  }
+  @keyframes zwPop{ from{opacity:0; transform:scale(.85);} to{opacity:1; transform:scale(1);} }
+
+  .zw-scan-steps{
+    margin:16px 20px 0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .zw-scan-step{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+  }
+  .zw-scan-step.done{ color:var(--ink); }
+  .zw-scan-step .zw-dot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--line);
+    flex-shrink:0;
+  }
+  .zw-scan-step.done .zw-dot{ background:var(--moss); }
+  .zw-scan-step .zw-spinner{
+    width:11px; height:11px;
+    border-radius:50%;
+    border:2px solid var(--line);
+    border-top-color:var(--river);
+    animation:zwSpin .8s linear infinite;
+    flex-shrink:0;
+  }
+  @keyframes zwSpin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Screen 4: Receipt ---------- */
+  .zw-receipt-outer{
+    flex:1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:16px 18px 0;
+    overflow:hidden;
+  }
+  .zw-receipt{
+    background:var(--white);
+    width:100%;
+    border-radius:2px;
+    padding:20px 18px 16px;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    position:relative;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,0.25);
+  }
+  .zw-perf{
+    height:10px;
+    background-image: radial-gradient(circle, var(--paper) 3.5px, transparent 3.6px);
+    background-size: 14px 14px;
+    background-position: 0 -4px;
+    margin:0 -18px;
+  }
+  .zw-receipt-title{
+    text-align:center;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.06em;
+  }
+  .zw-receipt-sub{
+    text-align:center;
+    font-size:9.5px;
+    color:var(--ink-soft);
+    margin-top:3px;
+  }
+  .zw-rdiv{ border-top:1px dashed var(--line); margin:12px 0; }
+  .zw-rrow{
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    margin-bottom:7px;
+  }
+  .zw-rrow .zw-rval{ font-weight:600; }
+  .zw-rrow.status .zw-rval{ color:var(--moss); font-weight:700; }
+  .zw-bonus-block{
+    background:var(--paper);
+    border-radius:6px;
+    padding:9px 10px;
+    margin:8px 0 4px;
+  }
+  .zw-bonus-title{
+    font-size:9.5px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    letter-spacing:.04em;
+  }
+  .zw-bonus-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:10.5px;
+    margin-bottom:4px;
+  }
+  .zw-bonus-row .amt{ color:var(--amber); font-weight:700; }
+  .zw-total-block{
+    text-align:center;
+    margin-top:14px;
+  }
+  .zw-total-label{ font-size:9.5px; color:var(--ink-soft); letter-spacing:.08em; }
+  .zw-total-value{
+    font-size:26px;
+    font-weight:700;
+    color:var(--river-dark);
+    margin-top:4px;
+  }
+  .zw-barcode{
+    height:30px;
+    margin-top:14px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 9px);
+    opacity:.85;
+  }
+  .zw-receipt-footer-note{
+    text-align:center;
+    font-size:8.5px;
+    color:var(--ink-soft);
+    margin-top:8px;
+    letter-spacing:.03em;
+  }
+
+  .zw-confirm-row{
+    padding:14px 20px 20px;
+    margin-top:auto;
+  }
+  .zw-confirm-btn{
+    width:100%;
+    appearance:none;
+    border:none;
+    border-radius:13px;
+    background:var(--river);
+    color:var(--paper);
+    font-weight:700;
+    font-size:13.5px;
+    padding:13px;
+    cursor:pointer;
+  }
+</style>
+
+<div class="zw-root">
+  <div class="zw-eyebrow">대전 중구 · 제로-웨이스트 트래블</div>
+  <div class="zw-title">AI 그린 포토 보상 &mdash; 앱 UX 목업</div>
+
+  <div class="zw-steps" id="zwSteps">
+    <button class="zw-step-btn active" data-target="1"><span class="zw-num">1</span>홈</button>
+    <button class="zw-step-btn" data-target="2"><span class="zw-num">2</span>촬영</button>
+    <button class="zw-step-btn" data-target="3"><span class="zw-num">3</span>분석</button>
+    <button class="zw-step-btn" data-target="4"><span class="zw-num">4</span>영수증</button>
+  </div>
+
+  <div class="zw-phone">
+    <div class="zw-notch"></div>
+    <div class="zw-screen">
+      <div class="zw-statusbar">
+        <span>9:41</span>
+        <span>중구 물길지킴이</span>
+      </div>
+
+      <!-- Screen 1: Home -->
+      <div class="zw-panel active" id="zw-panel-1">
+        <div class="zw-home-hero">
+          <svg width="130" height="90" viewBox="0 0 130 90" fill="none">
+            <path d="M0 60 Q20 40 40 60 T80 60 T130 60 V90 H0 Z" fill="#EFEBE0" opacity="0.14"/>
+            <path d="M0 72 Q20 55 40 72 T80 72 T130 72 V90 H0 Z" fill="#EFEBE0" opacity="0.22"/>
+          </svg>
+          <div class="zw-tag">DAEJEON JUNG-GU</div>
+          <h1>물길을 지키는<br/>한 번의 플로깅</h1>
+          <button class="zw-cta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 8h4l2-3h4l2 3h4v11H4V8z" stroke="#0E4F49" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="3" stroke="#0E4F49" stroke-width="2"/></svg>
+            플로깅 기록 촬영하기
+          </button>
+        </div>
+
+        <div class="zw-stats-row">
+          <div class="zw-stat-card">
+            <div class="zw-stat-label">이번 달 누적 상품권</div>
+            <div class="zw-stat-value">18,500원</div>
+          </div>
+          <div class="zw-stat-card">
+            <div class="zw-stat-label">위험물질 가산 건수</div>
+            <div class="zw-stat-value amber">6건</div>
+          </div>
+        </div>
+
+        <div class="zw-section-label">최근 기록</div>
+        <div class="zw-history">
+          <div class="zw-history-item">
+            <div class="zw-h-left">
+              <div class="zw-h-title">20L · 90% 채움</div>
+              <div class="zw-h-sub">6월 29일 · 유등천 산책로</div>
+            </div>
+            <div class="zw-h-amt">+6,000원</div>
+          </div>
+          <div class="zw-history-item">
+            <div class="zw-h-left">
+              <div class="zw-h-title">10L · 65% 채움</div>
+              <div class="zw-h-sub">6월 24일 · 대흥동 일대</div>
+            </div>
+            <div class="zw-h-amt">+1,950원</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 2: Capture -->
+      <div class="zw-panel" id="zw-panel-2">
+        <div class="zw-section-label" style="margin-top:16px;">투명 봉투 촬영</div>
+        <div class="zw-cam-wrap">
+          <div class="zw-cam-guide">
+            <div class="zw-cam-corner-2"></div>
+            <div class="zw-bag-icon" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+              <svg width="90" height="110" viewBox="0 0 90 110" fill="none">
+                <path d="M14 20h62l-6 82a6 6 0 01-6 6H26a6 6 0 01-6-6L14 20z" stroke="#EFEBE0" stroke-width="2.5" opacity="0.85"/>
+                <path d="M28 20l3-12h28l3 12" stroke="#EFEBE0" stroke-width="2.5" opacity="0.85"/>
+                <circle cx="38" cy="58" r="6" fill="#7FA05E" opacity="0.8"/>
+                <rect x="50" y="70" width="14" height="9" rx="2" fill="#C98A2E" opacity="0.8"/>
+                <circle cx="34" cy="80" r="4" fill="#EFEBE0" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="zw-cam-caption">봉투 전체와 규격 표시가<br/>보이도록 프레임에 맞춰주세요</div>
+        </div>
+
+        <div class="zw-checklist">
+          <div class="zw-check-item"><span class="zw-check-dot">✓</span>봉투 규격 마크가 보이나요?</div>
+          <div class="zw-check-item"><span class="zw-check-dot">✓</span>밝은 곳에서 그림자 없이 촬영했나요?</div>
+          <div class="zw-check-item"><span class="zw-check-dot">✓</span>봉투 입구까지 프레임 안에 있나요?</div>
+        </div>
+
+        <div class="zw-shutter-row">
+          <div class="zw-shutter"></div>
+        </div>
+      </div>
+
+      <!-- Screen 3: Scanning -->
+      <div class="zw-panel" id="zw-panel-3">
+        <div class="zw-section-label" style="margin-top:16px;">AI 비전 분석 중</div>
+        <div class="zw-scan-wrap" id="zwScanWrap">
+          <div class="zw-scan-photo">
+            <svg width="120" height="150" viewBox="0 0 90 110" fill="none">
+              <path d="M14 20h62l-6 82a6 6 0 01-6 6H26a6 6 0 01-6-6L14 20z" stroke="#3A4640" stroke-width="2.5"/>
+              <path d="M28 20l3-12h28l3 12" stroke="#3A4640" stroke-width="2.5"/>
+              <circle cx="38" cy="58" r="6" fill="#5B7F42"/>
+              <rect x="50" y="70" width="14" height="9" rx="2" fill="#C98A2E"/>
+              <circle cx="34" cy="80" r="4" fill="#6b7a71"/>
+            </svg>
+          </div>
+          <div class="zw-scanline"></div>
+          <div class="zw-detect-box" style="left:52px; top:74px; width:24px; height:24px; animation-delay:.4s;"><span>컵 1</span></div>
+          <div class="zw-detect-box" style="left:96px; top:104px; width:32px; height:22px; animation-delay:.9s;"><span>담배꽁초</span></div>
+          <div class="zw-detect-box" style="left:78px; top:118px; width:14px; height:14px; animation-delay:1.3s;"><span>컵 2</span></div>
+        </div>
+
+        <div class="zw-scan-steps">
+          <div class="zw-scan-step done"><span class="zw-dot"></span>봉투 규격 인식 완료 &mdash; 20L</div>
+          <div class="zw-scan-step done"><span class="zw-dot"></span>채움 비율 계산 완료 &mdash; 90%</div>
+          <div class="zw-scan-step"><span class="zw-spinner"></span>위험물질 밀도 분석 중&hellip;</div>
+        </div>
+      </div>
+
+      <!-- Screen 4: Receipt -->
+      <div class="zw-panel" id="zw-panel-4">
+        <div class="zw-receipt-outer">
+          <div class="zw-receipt">
+            <div class="zw-receipt-title">GREEN PHOTO RECEIPT</div>
+            <div class="zw-receipt-sub">daejeon_user01 · 2026.07.02</div>
+            <div class="zw-perf"></div>
+
+            <div style="margin-top:12px;">
+              <div class="zw-rrow"><span>봉투 규격</span><span class="zw-rval">20L</span></div>
+              <div class="zw-rrow"><span>채움 비율</span><span class="zw-rval">90%</span></div>
+              <div class="zw-rrow status"><span>판정 상태</span><span class="zw-rval">APPROVED</span></div>
+              <div class="zw-rrow"><span>기본 보상</span><span class="zw-rval">4,500원</span></div>
+            </div>
+
+            <div class="zw-bonus-block">
+              <div class="zw-bonus-title">ECO HAZARD BONUS</div>
+              <div class="zw-bonus-row"><span>일회용 컵 5개</span><span class="amt">+500원</span></div>
+              <div class="zw-bonus-row"><span>담배꽁초 밀도 High</span><span class="amt">+1,000원</span></div>
+            </div>
+
+            <div class="zw-total-block">
+              <div class="zw-total-label">TOTAL DAEJEON PAY REWARD</div>
+              <div class="zw-total-value">6,000원</div>
+            </div>
+
+            <div class="zw-barcode"></div>
+            <div class="zw-receipt-footer-note">대전사랑상품권으로 자동 지급되었습니다</div>
+          </div>
+        </div>
+        <div class="zw-confirm-row">
+          <button class="zw-confirm-btn">상품권 받기</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var buttons = document.querySelectorAll('#zwSteps .zw-step-btn');
+    var panels = document.querySelectorAll('.zw-panel');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        buttons.forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        var target = btn.getAttribute('data-target');
+        panels.forEach(function(p){ p.classList.remove('active'); });
+        document.getElementById('zw-panel-' + target).classList.add('active');
+      });
+    });
+  })();
+</script>
